@@ -1,0 +1,17 @@
+[package]
+name = "fast-vector-lookup"
+version = "0.1.0"
+edition = "2021"
+description = "A command-line utility for quickly finding similar vectors in a dataset using various distance metrics."
+authors = ["Your Name <your.email@example.com>"] # Placeholder
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+anyhow = "1.0" # For easy error handling
+csv = "1.1"    # For loading CSV files
+# Add other dependencies as needed later, e.g., 'ndarray' for advanced vector math
+
+[dev-dependencies]
+tempfile = "0.3"
