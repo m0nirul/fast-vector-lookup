@@ -1,83 +1,83 @@
-# fast-vector-lookup
+# Fast Vector Lookup
 
-A command-line utility designed for rapidly finding similar vectors within a preloaded dataset using various distance metrics. It's ideal for tasks requiring efficient similarity searches, such as semantic search, recommendation systems, or data clustering.
+A command-line utility for quickly finding similar vectors in a dataset using various distance metrics.
 
 ## Features
 
-- Load vectors from a file (CSV format supported initially).
-- Implement common distance metrics (e.g., cosine similarity, Euclidean distance).
-- Query a given vector and retrieve top-k similar results.
-- User-friendly command-line interface.
+- Load vectors from a file (e.g., CSV)
+- Implement common distance metrics (e.g., Cosine Similarity, Euclidean Distance)
+- Query a given vector and retrieve top-k similar results
+- Command-line interface for ease of use
 
-## Installation
+## Build and Run
 
-To build and run this project, you'll need the Rust toolchain installed. If you don't have Rust, you can install it via `rustup.rs`.
+To build the project, navigate to the project root and run:
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/fast-vector-lookup.git
-    cd fast-vector-lookup
-    ```
+```bash
+cargo build --release
+```
 
-2.  **Build the project:**
-    ```bash
-    cargo build --release
-    ```
-    The executable will be located at `target/release/fast-vector-lookup`.
+The executable will be located at `target/release/fast-vector-lookup`.
 
 ## Usage
 
-The `fast-vector-lookup` utility operates by first loading a vector dataset and then allowing queries against it.
+The `fast-vector-lookup` utility takes a dataset of vectors, a query vector, and parameters for distance metric and the number of top results to return.
 
-### Example: Loading a dataset and querying
-
-Suppose you have a `vectors.csv` file with each row representing a vector (e.g., `0.1,0.2,0.3,...\n`).
-
-1.  **Create a dummy vector file (`vectors.csv`):
-    ```csv
-    1.0,2.0,3.0
-    1.1,2.1,3.1
-    10.0,20.0,30.0
-    10.1,20.1,30.1
-    ```
-
-2.  **Query for similar vectors:**
-    To find the top 2 most similar vectors to `1.0,2.0,3.0` using cosine similarity:
-
-    ```bash
-    # Run from the project root after building
-    ./target/release/fast-vector-lookup \
-        --data-file vectors.csv \
-        query \
-        --vector "1.0,2.0,3.0" \
-        --metric cosine \
-        --k 2
-    ```
-
-    Expected (or similar) output:
-    ```
-    Top 2 similar vectors (metric: Cosine):
-    - 1. Index 0: [1.0, 2.0, 3.0] (Similarity: 1.0000)
-    - 2. Index 1: [1.1, 2.1, 3.1] (Similarity: 0.9999)
-    ```
-
-### Command-Line Arguments
+### Command-line Arguments
 
 ```
-fast-vector-lookup 0.1.0
-A command-line utility for quickly finding similar vectors in a dataset.
-
-USAGE:
-    fast-vector-lookup [OPTIONS] <COMMAND>
+fast-vector-lookup [OPTIONS]
 
 OPTIONS:
-    --data-file <PATH>    Path to the dataset file (e.g., CSV)
-    -h, --help            Print help information
-    -V, --version         Print version information
-
-COMMANDS:
-    query    Query a given vector and retrieve top-k similar results
-    help     Print this message or the help of the given subcommand(s)
+    -f, --file <FILE>        Path to the dataset file (e.g., CSV). Each line should be a comma-separated vector.
+    -q, --query <VECTOR>     Comma-separated query vector (e.g., "1.0,2.5,3.0").
+    -m, --metric <METRIC>    Distance metric to use (e.g., 'cosine', 'euclidean'). Default: 'cosine'.
+    -k, --top-k <K>          Number of top similar vectors to return. Default: 5.
+    -h, --help               Print help information
+    -V, --version            Print version information
 ```
 
-For more details on specific commands, use `fast-vector-lookup <COMMAND> --help`.
+### Examples
+
+1. **Querying with Cosine Similarity (default) and returning top 3 results:**
+
+   Assume `vectors.csv` contains:
+   ```csv
+   1.0,2.0,3.0
+   1.1,2.1,3.1
+   10.0,20.0,30.0
+   ```
+
+   ```bash
+   target/release/fast-vector-lookup -f vectors.csv -q "1.0,2.0,3.0" -k 3
+   ```
+
+   Expected output might look like:
+   ```
+   Top 3 similar vectors:
+   - Index 0: [1.0, 2.0, 3.0] (Similarity: 1.0000)
+   - Index 1: [1.1, 2.1, 3.1] (Similarity: 0.9999)
+   - Index 2: [10.0, 20.0, 30.0] (Similarity: 1.0000)
+   ```
+
+2. **Querying with Euclidean Distance:**
+
+   ```bash
+   target/release/fast-vector-lookup -f vectors.csv -q "5.0,5.0,5.0" -m euclidean -k 2
+   ```
+
+   Expected output (showing distance instead of similarity for Euclidean):
+   ```
+   Top 2 similar vectors:
+   - Index 1: [1.1, 2.1, 3.1] (Distance: 6.00)
+   - Index 0: [1.0, 2.0, 3.0] (Distance: 6.00)
+   ```
+
+## Supported Metrics
+
+- `cosine`: Cosine Similarity
+- `euclidean`: Euclidean Distance
+
+## Data Formats
+
+Currently, the utility supports loading vectors from CSV files where each line represents a vector with comma-separated floating-point values.
